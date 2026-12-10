@@ -816,3 +816,184 @@ body.home main>section.flow-intro:not(.opening):not(.welcome){background:linear-
 @media(max-width:600px){
  body.home .opening picture::after{display:block;position:absolute;inset:0;content:'';pointer-events:none;background:linear-gradient(to bottom,#020406 0%,transparent 14%,transparent 86%,#020406 100%);}
 }
+
+/* ==========================================================================
+   AETHER – FINÁLNÍ SJEDNOCENÍ PODVODNÍCH SEKCÍ A KOMPOZICE
+   Vložit na úplný konec souboru style.css
+   ========================================================================== */
+
+/* 1. Jednotná hluboká oceánská plocha pro celou podvodní část úvodní stránky */
+body.home main > section.flow-intro:not(.opening):not(.welcome) {
+  background: linear-gradient(180deg, #020406 0%, #050f17 55%, #06131d 100%) !important;
+  padding-block: clamp(90px, 10vw, 150px) !important;
+}
+
+body.home main > section.flow-about:not(.opening):not(.welcome),
+body.home main > section.flow-approach#pristup:not(.opening):not(.welcome),
+body.home main > section.flow-gallery:not(.opening):not(.welcome) {
+  background: #06131d !important;
+  padding-block: clamp(56px, 6vw, 96px) !important;
+  position: relative;
+}
+
+/* Zrušení ostrých obdélníkových překryvů z předchozích verzí */
+body.home main > section.flow-about::after,
+body.home main > section.flow-approach#pristup::after,
+body.home main > section.flow-gallery::after,
+body.home main .flow-about .about-image::after,
+body.home main #pristup .approach-image::after,
+body.home main .flow-gallery .gallery-tall::after {
+  display: none !important;
+}
+
+/* 2. Plynulé rozpuštění okrajů podvodních fotografií přímo do pozadí #06131d */
+body.home .flow-about .about-image,
+body.home #pristup .approach-image,
+body.home .flow-gallery .gallery-tall {
+  position: relative;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+body.home .flow-about .about-image img,
+body.home #pristup .approach-image img,
+body.home .flow-gallery .gallery-tall img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Měkká eliptická maska + jemný přechod nahoře a dole, aby zmizely tvrdé hrany */
+  -webkit-mask-image:
+    radial-gradient(ellipse 76% 80% at 50% 48%, #000 56%, rgba(0, 0, 0, 0.45) 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%) !important;
+  -webkit-mask-composite: source-in !important;
+  mask-image:
+    radial-gradient(ellipse 76% 80% at 50% 48%, #000 56%, rgba(0, 0, 0, 0.45) 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%) !important;
+  mask-composite: intersect !important;
+  /* Lehké sjednocení hloubky černé a kontrastu mezi všemi třemi snímky */
+  filter: contrast(1.03) brightness(0.97) !important;
+}
+
+/* 3. Vyvážená dvousloupcová mřížka s dostatkem vzduchu kolem textů */
+@media (min-width: 851px) {
+  body.home .flow-about .flow-pair,
+  body.home #pristup .approach-flow,
+  body.home .flow-gallery .gallery-flow {
+    width: min(calc(100% - var(--gutter) * 2), 1220px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 96px);
+  }
+
+  body.home .flow-about .flow-copy,
+  body.home #pristup .approach-heading,
+  body.home .flow-gallery .gallery-right {
+    padding: clamp(32px, 4vw, 64px) 0 !important;
+    max-width: 480px;
+    background: transparent !important;
+  }
+
+  /* Speciální vyladění sekce "Čas jen pro vás" – klidný středový rytmus */
+  body.home .flow-gallery .gallery-flow {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  body.home .flow-gallery .gallery-right {
+    justify-self: end;
+    padding-right: clamp(12px, 2vw, 32px) !important;
+  }
+
+  body.home .flow-gallery .time-copy h2 {
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--powder);
+  }
+
+  body.home .flow-gallery .time-copy p {
+    font-size: clamp(17px, 1.35vw, 20px);
+    line-height: 1.75;
+    color: var(--pearl);
+    max-width: 34ch;
+  }
+}
+
+/* 4. Plynulý přechod ze studené hlubiny do teplé pískové sekce "Jak probíhá setkání" */
+body.home main > section.flow-visit#osetreni {
+  background: #D0B8AC !important;
+  padding-top: clamp(160px, 15vw, 230px) !important;
+  padding-bottom: clamp(110px, 10vw, 165px) !important;
+}
+
+body.home main > section.flow-visit#osetreni .visit-real img {
+  border-radius: 2px;
+  box-shadow: 0 24px 60px rgba(7, 28, 42, 0.14);
+}
+
+/* 5. Čisté responzivní chování na mobilu */
+@media (max-width: 850px) {
+  body.home .flow-about .about-image,
+  body.home #pristup .approach-image,
+  body.home .flow-gallery .gallery-tall {
+    max-width: 440px;
+    padding-inline: 16px;
+  }
+
+  body.home .flow-about .flow-copy,
+  body.home #pristup .approach-heading,
+  body.home .flow-gallery .gallery-right {
+    padding: 28px 7vw 56px !important;
+    background: transparent !important;
+  }
+
+  body.home .flow-gallery .gallery-right {
+    grid-row: 1;
+    padding-bottom: 12px !important;
+  }
+
+  body.home .flow-gallery .gallery-tall {
+    grid-row: 2;
+  }
+
+  body.home main > section.flow-visit#osetreni {
+    background: #D0B8AC !important;
+    padding-top: 135px !important;
+  }
+}
+
+/* AETHER — unified finish: one ocean tone, a deliberate warm section. */
+:root { --underwater: #06131d; }
+body.home main > section.flow-visit#osetreni {background:#D0B8AC!important;padding-block:clamp(72px,8vw,125px)!important;}
+body.home main > section.flow-visit#osetreni::before,body.home main > section.flow-visit#osetreni::after {display:none!important;}
+body.home main > section.flow-review {background:var(--underwater)!important;}
+body.home main > section.flow-contact {background:linear-gradient(180deg,var(--underwater),#071C2A 100%)!important;}
+body.home main > section.flow-approach#pristup:not(.opening):not(.welcome) {padding-top:clamp(110px,11vw,180px)!important;}
+body.subpage {background-color:var(--underwater);background-image:linear-gradient(180deg,#020406 0,var(--underwater) 420px);}
+body.subpage main {background:linear-gradient(180deg,transparent 0,transparent calc(100% - 220px),#071C2A 100%);}
+body.subpage main > section, body.subpage main > .map-panel {background:transparent!important;color:var(--pearl);}
+body.subpage .photo:not(.actual-photo) {max-width:620px;width:100%;}
+body.subpage .section .wrap.split {max-width:1220px;gap:clamp(40px,6vw,96px);}
+body.home .flow-about .flow-pair .about-image,body.home #pristup .approach-image,body.home .flow-gallery .gallery-tall {max-width:620px;width:100%;margin-inline:auto;align-self:center;}
+/* The same original photo treatment on home and all three detail pages. */
+body.home .flow-about .flow-pair .about-image img,body.home #pristup .approach-image img,body.home .flow-gallery .gallery-tall img,body.subpage main .photo:not(.actual-photo) img {
+  display:block;width:auto;height:auto;max-width:100%;max-height:100vh;max-height:100svh;margin-inline:auto;object-fit:contain;
+  -webkit-mask-image:radial-gradient(ellipse 76% 80% at 50% 48%,#000 56%,rgba(0,0,0,.45) 78%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%)!important;
+  -webkit-mask-composite:source-in!important;
+  mask-image:radial-gradient(ellipse 76% 80% at 50% 48%,#000 56%,rgba(0,0,0,.45) 78%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%)!important;
+  mask-composite:intersect!important;filter:contrast(1.03) brightness(.97)!important;
+}
+body main figure img {max-height:100vh;max-height:100svh;object-fit:contain;}
+body.subpage main .actual-photo img {width:auto;max-width:100%;height:auto;margin-inline:auto;}
+body.home .flow-about::before,body.home .flow-contact::before,body.home .flow-gallery::before,body.subpage main::before {opacity:.9;}
+@media (max-width:850px) {
+ body.home main > section.flow-visit#osetreni {padding-block:64px!important;}
+ body.home main > section.flow-approach#pristup:not(.opening):not(.welcome) {padding-top:94px!important;}
+ body.home .flow-about .flow-pair .about-image,body.home #pristup .approach-image,body.home .flow-gallery .gallery-tall,body.subpage .photo:not(.actual-photo) {max-width:440px;}
+ body.home .flow-about .flow-pair,body.home #pristup .approach-flow,body.home .flow-gallery .gallery-flow {grid-template-columns:minmax(0,1fr);}
+ body.home .flow-about .flow-pair .about-image,body.home #pristup .approach-image {grid-column:1;grid-row:1;}
+ body.home .flow-about .flow-copy,body.home #pristup .approach-heading {grid-column:1;grid-row:2;}
+ body.home .flow-gallery .gallery-right {grid-column:1;grid-row:1;justify-self:center;}
+ body.home .flow-gallery .gallery-tall {grid-column:1;grid-row:2;}
+}
